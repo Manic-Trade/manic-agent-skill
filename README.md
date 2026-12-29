@@ -1,6 +1,6 @@
 # manic-agent-skill
 
-AI agent skill for trading High/Low and Flash Options on [Manic](https://app.manic.trade/), deployed on Solana.
+AI agent skill for trading High/Low and Flash Options on [Manic](https://app.staging.manic.trade/), deployed on Solana.
 
 ## Install
 
@@ -23,7 +23,7 @@ git clone https://github.com/Manic-Trade/manic-agent-skill.git .agents/skills/ma
 
 ## Setup
 
-The API is open to approved accounts. Request access and generate an API key at https://app.manic.trade/api, then set it:
+The API is open to approved accounts. Request access and generate an API key at https://app.staging.manic.trade/api, then set it:
 
 ```bash
 export MANIC_API_KEY="sk-your-api-key"
@@ -78,7 +78,7 @@ Writing your own script or bot? You don't need this skill: see [references/tradi
 
 ## Upgrading from 1.x
 
-- Keys made before 2.0.0 no longer work. Generate a new one at https://app.manic.trade/api.
+- Keys made before 2.0.0 no longer work. Generate a new one at https://app.staging.manic.trade/api.
 - Orders now trade from your Manic Account.
 - `--target-multiplier`, `--mode` (`single`, `batch`) and `--end-time` are retired and return an error. The 30 second duration is gone.
 

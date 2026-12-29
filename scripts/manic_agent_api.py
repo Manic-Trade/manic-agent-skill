@@ -7,7 +7,7 @@ Usage:
 
 Environment:
     MANIC_API_KEY   - API key of an approved account (required)
-    MANIC_API_URL   - API base URL (optional, default: production)
+    MANIC_API_URL   - API base URL (optional, default: staging)
 """
 
 import argparse
@@ -20,7 +20,7 @@ import urllib.parse
 import uuid
 
 
-DEFAULT_API_URL = "https://bo-server-api.manic.trade"
+DEFAULT_API_URL = "https://bo-server-api-stg.manic.trade"
 
 DURATIONS = [60, 120, 180, 240, 300]
 

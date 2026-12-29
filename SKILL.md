@@ -10,7 +10,7 @@ metadata:
 
 # Manic Agent Skill
 
-Trade on [Manic](https://app.manic.trade/), deployed on Solana. Orders are signed and sent by the server — no client-side wallet signing required.
+Trade on [Manic](https://app.staging.manic.trade/), deployed on Solana. Orders are signed and sent by the server — no client-side wallet signing required.
 
 There are two trading modes, each with its own commands:
 
@@ -23,7 +23,7 @@ If the user asks for leverage (100x, 500x, 1000x) or for "Flash", use Flash Opti
 
 ## Environment Setup
 
-The API is open to approved accounts only. The user requests access and generates an API key at https://app.manic.trade/api, then sets it:
+The API is open to approved accounts only. The user requests access and generates an API key at https://app.staging.manic.trade/api, then sets it:
 
 ```
 MANIC_API_KEY=sk-<your-api-key>
@@ -154,7 +154,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/manic_agent_api.py flash-orders --status ope
 | `leverage_tier_disabled` | 403 | This leverage isn't on offer | Pick one from the quote's `leverages` |
 | `leverage_disabled` | 403 | Flash Options is off right now | Try later |
 | `open_blocked` | 403 | The Manic Account can't open new Flash Options orders right now | Don't retry. Tell the user to contact Manic |
-| `delegate_policy_outdated` | 403 | Manic needs the user's permission to sign Flash Options orders | Ask the user to log in again at https://app.manic.trade |
+| `delegate_policy_outdated` | 403 | Manic needs the user's permission to sign Flash Options orders | Ask the user to log in again at https://app.staging.manic.trade |
 | `market_data_not_ready` | 503 | No fresh price | Try again in a few seconds |
 | `payout_pool_full` | 409 | The pool can't take this order now | Lower the stake or try later |
 | `open_failed` | 409 | The order with this client order id failed and never opened | Open again with a new client order id |
@@ -166,10 +166,10 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/manic_agent_api.py flash-orders --status ope
 
 | Code | Status | Meaning | What to do |
 |------|--------|---------|------------|
-| — | 401 | The API key is missing, wrong, deleted or replaced, or the account's API access was removed | Ask the user to check their key at https://app.manic.trade/api |
-| `agent_api_not_approved` | 403 | The account isn't approved for the API | Tell the user to request access at https://app.manic.trade/api. Don't retry |
+| — | 401 | The API key is missing, wrong, deleted or replaced, or the account's API access was removed | Ask the user to check their key at https://app.staging.manic.trade/api |
+| `agent_api_not_approved` | 403 | The account isn't approved for the API | Tell the user to request access at https://app.staging.manic.trade/api. Don't retry |
 | `agent_volume_limit_reached` | 403 | The order would pass the account's API volume limit; `message` says how much is used | Don't retry the same stake. Tell the user; a smaller stake may still fit, and Manic can raise the limit |
-| `delegate_signing_unavailable` | 503 | Manic couldn't sign for the account. Nothing was sent | Run the command again after a few seconds (`flash-open` without the old `--client-order-id`). If it keeps failing, ask the user to log in again at https://app.manic.trade |
+| `delegate_signing_unavailable` | 503 | Manic couldn't sign for the account. Nothing was sent | Run the command again after a few seconds (`flash-open` without the old `--client-order-id`). If it keeps failing, ask the user to log in again at https://app.staging.manic.trade |
 | — | 429 | Too many orders or closes | Wait a few seconds |
 | — | 500, 503 | Any other server error | See "If an order's result isn't clear" |
 

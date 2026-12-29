@@ -1,6 +1,6 @@
 # Manic API
 
-Trade High/Low and Flash Options on [Manic](https://app.manic.trade) from your own scripts or bots, over HTTPS with an API key.
+Trade High/Low and Flash Options on [Manic](https://app.staging.manic.trade) from your own scripts or bots, over HTTPS with an API key.
 
 - **High/Low** — will the price be higher or lower when the time is up?
 - **Flash Options** — a leveraged bet on the price's move, with a liquidation price and a capped payout.
@@ -24,13 +24,13 @@ Orders are paid with the USDC in your Manic Account, and the server signs and se
 
 ## Quick start
 
-1. Request access and, once approved, generate an API key at [app.manic.trade/api](https://app.manic.trade/api).
+1. Request access and, once approved, generate an API key at [app.staging.manic.trade/api](https://app.staging.manic.trade/api).
 2. Make sure your Manic Account holds USDC.
 3. Try the key:
 
 ```bash
 export MANIC_API_KEY="sk-..."
-export MANIC_API="https://bo-server-api.manic.trade"
+export MANIC_API="https://bo-server-api-stg.manic.trade"
 
 curl -s "$MANIC_API/agent/account" -H "Authorization: Bearer $MANIC_API_KEY"
 ```
@@ -67,7 +67,7 @@ curl -s -X POST "$MANIC_API/agent/leverage/sell" \
 Base URL:
 
 ```
-https://bo-server-api.manic.trade
+https://bo-server-api-stg.manic.trade
 ```
 
 Send your API key with every request:
@@ -117,7 +117,7 @@ Each account can open a limited total through the API: **5,000 USDC** unless Man
 - An order that would pass the limit is refused whole with [`agent_volume_limit_reached`](#errors). A smaller one can still fit.
 - The stake of an order that didn't open is given back. While it isn't known whether an order opened, its stake counts; this can take some minutes.
 
-[app.manic.trade/api](https://app.manic.trade/api) shows how much you have used.
+[app.staging.manic.trade/api](https://app.staging.manic.trade/api) shows how much you have used.
 
 ### Rate
 
@@ -611,7 +611,7 @@ Go by the status and the `code`; the text of a `message` can change.
 | Status | `code` | Meaning | What to do |
 | --- | --- | --- | --- |
 | 400 | `400` | The body or the query can't be read, or a field is missing or out of range | Fix the request |
-| 401 | `401` | The key is missing, wrong, deleted or regenerated, or your API access was removed | Check your keys at [app.manic.trade/api](https://app.manic.trade/api) |
+| 401 | `401` | The key is missing, wrong, deleted or regenerated, or your API access was removed | Check your keys at [app.staging.manic.trade/api](https://app.staging.manic.trade/api) |
 | 403 | — | The text `error code: 1010`: your `User-Agent` is blocked | [Set your own](#authentication) |
 | 500, 503 | `500`, `503` | Server error | For an order, see [When a result isn't clear](#when-a-result-isnt-clear). Otherwise try again |
 
@@ -619,10 +619,10 @@ Go by the status and the `code`; the text of a `message` can change.
 
 | Status | `code` | Meaning | What to do |
 | --- | --- | --- | --- |
-| 403 | `agent_api_not_approved` | The account isn't approved for the API | Request access at [app.manic.trade/api](https://app.manic.trade/api) |
+| 403 | `agent_api_not_approved` | The account isn't approved for the API | Request access at [app.staging.manic.trade/api](https://app.staging.manic.trade/api) |
 | 403 | `agent_volume_limit_reached` | The order would pass your [volume limit](#volume) | Try a smaller stake, or ask Manic for a higher limit |
 | 429 | `429` | Too many orders or closes | Wait a few seconds |
-| 503 | `delegate_signing_unavailable` | The server couldn't sign for your Manic Account. Nothing was sent | Try again in a few seconds, a Flash Options open with a new `client_order_id`. If it keeps failing, log in again at [app.manic.trade](https://app.manic.trade) |
+| 503 | `delegate_signing_unavailable` | The server couldn't sign for your Manic Account. Nothing was sent | Try again in a few seconds, a Flash Options open with a new `client_order_id`. If it keeps failing, log in again at [app.staging.manic.trade](https://app.staging.manic.trade) |
 
 ### High/Low
 
@@ -644,7 +644,7 @@ Go by the status and the `code`; the text of a `message` can change.
 | 403 | `leverage_tier_disabled` | This leverage isn't on offer | Take one of the quote's `leverages` |
 | 403 | `leverage_disabled` | Flash Options is off | Try later |
 | 403 | `open_blocked` | Your Manic Account can't open new orders | Contact Manic |
-| 403 | `delegate_policy_outdated` | The server isn't allowed to sign Flash Options orders for your Manic Account yet | Log in again at [app.manic.trade](https://app.manic.trade) |
+| 403 | `delegate_policy_outdated` | The server isn't allowed to sign Flash Options orders for your Manic Account yet | Log in again at [app.staging.manic.trade](https://app.staging.manic.trade) |
 | 409 | `insufficient_balance` | Not enough USDC | Deposit, or lower the stake |
 | 409 | `payout_pool_full` | The payout pool can't take this order now | Lower the stake, or try later |
 | 409 | `open_failed` | The order with this `client_order_id` never opened | Open again with a new id |
@@ -668,7 +668,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-BASE_URL = "https://bo-server-api.manic.trade"
+BASE_URL = "https://bo-server-api-stg.manic.trade"
 API_KEY = os.environ["MANIC_API_KEY"]
 
 
