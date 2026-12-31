@@ -87,10 +87,10 @@ The cursor variant also takes `--before-time <unix_ts>` or `--after-time <unix_t
 
 | Status | Meaning | What to do |
 |--------|---------|------------|
-| `400` | A parameter is wrong (an unknown asset too), the balance is too low, or the market is closed or paused | Tell the user the `message` |
+| `400` | A parameter is wrong (an unknown asset, or one that isn't the position's), the balance is too low, the market is paused, or the position to close wasn't opened with USDC | Tell the user the `message` |
 | `400` `AMOUNT_BELOW_MINIMUM` | The stake is under the minimum given in `message` (in base units) | Ask the user for a larger stake |
-| `403` | The asset no longer takes orders | Pick another from `get-prices` |
-| `404` | There is no such market now | Pick another from `get-prices` |
+| `403` | The market is closed or about to close, or the asset no longer takes orders | Tell the user the `message`, or pick another from `get-prices` |
+| `404` | The asset is known but has no market now | Pick another from `get-prices` |
 | `404` `POSITION_NOT_FOUND` | The Manic Account has no position with this id | Check the id in `position-history` |
 | `409` `POSITION_TOO_EARLY` | The position opened too recently to close | Wait as long as `message` says, then close it again |
 | `409` `POSITION_ENDED` | The position has already ended, or is in its last seconds | Don't retry; look up its result in `position-history` |

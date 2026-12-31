@@ -251,7 +251,7 @@ A `call` wins if the price ends above the entry price, a `put` if it ends below.
 
 ### POST /agent/close-position
 
-Closes a position before its time is up, at the current price. It works for any position of your Manic Account, opened through the API or on the website.
+Closes a position before its time is up, at the current price. It works for any position opened with the USDC of your Manic Account, through the API or on the website. One opened with Bonus Credits or a Trial Fund can only be closed on the website.
 
 ```json
 {
@@ -260,7 +260,7 @@ Closes a position before its time is up, at the current price. It works for any 
 }
 ```
 
-`asset` must be the one the position was opened with.
+`asset` must be the one the position was opened with. Another asset, or a position not opened with USDC, gets `400`, and `message` says which.
 
 **Answer**, once the position is closed:
 
@@ -550,7 +550,7 @@ The orders opened through the API with any of your keys, newest first. Orders op
       "sell_fee": "250000",
       "payout_status": "paid",
       "paid_amount": "12205000",
-      "owed_amount": null,
+      "owed_amount": "0",
       "repaid_amount": null,
       "queue_no": null,
       "queue_position": null,
@@ -580,8 +580,8 @@ For the next page, pass `next_cursor` as `cursor` while `has_more` is true.
 | `settle_price`, `fill_price`, `liquidated_price` | The price it ended at: when its time was up, of its sale, or of its liquidation. The other two are null |
 | `payout` | What it pays before `winner_fee`. For a sale, after `sell_fee` |
 | `pnl_pct` | `payout` against the stake: `0.225` is a profit of 22.5%, `-1` the whole stake lost |
-| `payout_status` | `none`, `paid`, `queued` (part still owed) or `repaid` (paid in full from the queue) |
-| `paid_amount` | What your Manic Account received when it ended, after the fees |
+| `payout_status` | `none` (still open, liquidated, or its end isn't on chain yet), `paid`, `queued` (part still owed) or `repaid` (paid in full from the queue) |
+| `paid_amount` | What your Manic Account received when it ended, after the fees. Null while `payout_status` is `none` |
 | `owed_amount`, `repaid_amount` | Owed when it ended, and paid from the queue since |
 | `queue_position`, `owed_ahead`, `queued_amount` | While queued: its place, what is owed before it, and what you will still receive |
 | `settled_at` | When it ended |
@@ -628,10 +628,10 @@ Go by the status and the `code`; the text of a `message` can change.
 
 | Status | `code` | Meaning |
 | --- | --- | --- |
-| 400 | `400` | Not enough USDC, the stake is above the largest, the market is closed or paused, or the price isn't fresh. See `message` |
+| 400 | `400` | Not enough USDC, the stake is above the largest, the asset is unknown, the market is paused, or the price isn't fresh. For a close, `asset` isn't the position's, or the position wasn't opened with USDC. See `message` |
 | 400 | `AMOUNT_BELOW_MINIMUM` | The stake is below the smallest |
-| 403 | `403` | The market doesn't take orders |
-| 404 | `404` | From `/agent/asset/price/{asset}`: there is no such market now |
+| 403 | `403` | The market is closed or about to close, or doesn't take orders. See `message` |
+| 404 | `404` | From `/agent/asset/price/{asset}`: the asset is known but has no market now. An unknown asset gets `400` |
 | 404 | `POSITION_NOT_FOUND` | Your Manic Account has no position with this `position_id` |
 | 409 | `POSITION_TOO_EARLY` | The position opened too recently to close. Wait as long as `message` says, then try again |
 | 409 | `POSITION_ENDED` | The position has already ended, or is about to, so it can't be closed. Look it up in the history |
